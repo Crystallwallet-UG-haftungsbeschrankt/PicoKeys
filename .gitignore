@@ -1,0 +1,10 @@
+.tools/
+.deps/
+.build*/
+out/
+*.exe
+*.pdb
+*.uf2
+__pycache__/
+test/obj/
+firmware/sources/

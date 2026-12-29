@@ -1,0 +1,54 @@
+PicoKeys 2
+Ergänzende Urheberhinweise zur Firmware
+Supplementary copyright notices for the firmware
+
+Eigener Code in firmware/v2/ unter AGPL-3.0-only (firmware/LICENSE)
+Project code in firmware/v2/ under AGPL-3.0-only (firmware/LICENSE)
+
+Mbed TLS (Mbed-TLS.txt)
+Copyright The Mbed TLS Contributors
+
+Raspberry Pi Pico SDK (Pico-SDK.txt)
+Copyright (c) 2019-2021 Raspberry Pi (Trading) Ltd.
+Copyright (c) 2019-2022 Raspberry Pi (Trading) Ltd.
+Copyright (c) 2020 Raspberry Pi (Trading) Ltd.
+Copyright (c) 2021 Raspberry Pi (Trading) Ltd.
+Copyright (c) 2022 Raspberry Pi (Trading) Ltd.
+Copyright (c) 2023 Raspberry Pi (Trading) Ltd.
+Copyright (c) 2024 Raspberry Pi (Trading) Ltd.
+Copyright (c) 2024 Raspberry Pi Ltd.
+Copyright (c) 2025 Raspberry Pi (Trading) Ltd.
+Copyright (c) 2026 Raspberry Pi (Trading) Ltd.
+Copyright (c) 2019 Keith Packard
+Copyright (c) 2024 Stephen Street (stephen@redrocketcomputing.com).
+
+Pico SDK, pico_printf (Pico-Printf.txt)
+Copyright (c) 2014 Marco Paland
+(c) Marco Paland (info@paland.com)
+2014-2019, PALANDesign Hannover, Germany
+
+TinyUSB (TinyUSB.txt)
+Copyright (c) 2018, hathach (tinyusb.org)
+Copyright (c) 2019 Ha Thach (tinyusb.org)
+Copyright (c) 2019 Nathan Conrad
+Copyright (c) 2019 Sylvain Munaut <tnt@246tNt.com>
+Copyright (c) 2020 Jacob Berg Potter
+Copyright (c) 2020 Peter Lawrence
+Copyright (c) 2020 Raspberry Pi (Trading) Ltd.
+Copyright (c) 2020 Reinhard Panhuber - rework to unmasked pointers
+Copyright (c) 2020 Reinhard Panhuber, Jerzy Kasenberg
+Copyright (c) 2021 Ha Thach (tinyusb.org) for Double Buffered
+Copyright (c) 2021 Koji KITAYAMA
+Copyright (c) 2021 XMOS LIMITED
+Copyright (c) 2021, Ha Thach (tinyusb.org)
+Copyright (c) 2022, Ha Thach (tinyusb.org)
+Copyright (c) 2023 HiFiPhile
+Copyright (c) 2024 Hardy Griech
+
+Werkzeuge nur für PC-Tests / Host test tools only
+
+python-fido2 2.1.1 (BSD-2-Clause, pyu2f Apache-2.0, Public Suffix List MPL-2.0)
+Copyright (c) 2018 Yubico AB
+
+Zig 0.14.1 (MIT)
+Copyright (c) Zig contributors

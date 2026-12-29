@@ -1,0 +1,16 @@
+*.c text eol=lf
+*.h text eol=lf
+CMakeLists.txt text eol=lf
+firmware/v2/*.txt text eol=lf
+*.ps1 text eol=crlf
+*.cs text eol=crlf
+*.3mf binary
+*.stl binary
+*.png binary
+*.md text eol=lf
+*.py text eol=lf
+*.sha256 text eol=lf
+Lizenzen/*.txt -text -whitespace
+LICENSE -text
+firmware/LICENSE -text
+3D/LICENSE.txt -text
