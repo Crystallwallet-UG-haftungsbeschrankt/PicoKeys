@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PicoKeys · Lokaler Passkey-Test</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23056a58'/%3E%3Cpath d='M7 25l9-10m-5 6 3 3' stroke='white' stroke-width='3'/%3E%3Ccircle cx='20' cy='11' r='6' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#006956"/><g stroke="white" fill="none" stroke-width="2.6" stroke-linecap="round"><circle cx="22" cy="13" r="6.2"/><path d="M17.5 17.5 8 27m3-3 3 3m0-6 2 2"/></g></svg>PicoKeys</div>
+    <div class="tools"><span id="host">localhost</span><button type="button" id="lang" lang="en">English</button></div>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <span class="kicker" data-en="LOCAL TEST · USB SECURITY KEY">LOKALER TEST · USB-SCHLÜSSEL</span>
+        <h1 data-en="Test your passkey">Passkey testen</h1>
+        <p data-en="Plug in your Pico 2. Choose “Security key” in the Windows dialog. When the LED flashes, press and release BOOTSEL.">Stecke deinen Pico 2 ein. Wähle im Windows-Dialog „Sicherheitsschlüssel“. Wenn die LED blinkt, drücke kurz BOOTSEL und lass die Taste los.</p>
+      </div>
+      <svg class="board" viewBox="0 0 320 158" aria-hidden="true">
+        <defs>
+          <pattern id="pads" width="12" height="13" patternUnits="userSpaceOnUse"><rect width="7.6" height="12" rx="2" x="2.2" fill="#f3d09a"/><circle cx="6" cy="6" r="2" fill="#725536"/></pattern>
+          <linearGradient id="usb" x2="0" y2="1"><stop stop-color="#869caa"/><stop offset=".35" stop-color="#f8ffff"/><stop offset="1" stop-color="#b3c5ce"/></linearGradient>
+        </defs>
+        <g transform="translate(36 57) rotate(-6 120 47)">
+          <rect y="6" width="254" height="96" rx="8" fill="#081f29"/>
+          <rect width="254" height="96" rx="8" fill="#08765a" stroke="#55cda2" stroke-width="2"/>
+          <path d="M25 14v10l22 21h43l12-12h57m-128-20 20 20h28l10-10h82l14-10M42 84v-9l24-23h38m-32 31 16-16h82l16 16M150 31h29l8-8h30l10-9m-86 48h23l11-12h52" stroke="#32a87e" stroke-width="1.7" fill="none"/>
+          <g transform="translate(7)"><rect width="240" height="12" fill="url(#pads)"/><rect y="84" width="240" height="12" fill="url(#pads)"/></g>
+          <g fill="#e1ddc2" stroke="#274746" stroke-width="2.5"><circle cx="12" cy="22" r="4"/><circle cx="12" cy="74" r="4"/><circle cx="242" cy="22" r="4"/><circle cx="242" cy="74" r="4"/></g>
+          <rect x="-7" y="32" width="33" height="33" rx="3" fill="url(#usb)"/>
+          <path d="M-7 39h21m-21 19h21" stroke="#758a96" stroke-width="3"/>
+          <rect x="50" y="19" width="22" height="19" rx="2" fill="#dfebe7"/>
+          <circle cx="61" cy="28.5" r="7" fill="#172f30" stroke="#9eafa3"/>
+          <circle cx="61" cy="28.5" r="14" fill="none" stroke="#fdd794" stroke-width="2"/>
+          <rect x="31" y="17" width="9" height="6" rx="1" fill="#c6ff91"/>
+          <g fill="#122d35"><rect x="102" y="27" width="43" height="43" rx="4" transform="rotate(45 123 48)"/><rect x="175" y="30" width="23" height="29" rx="2"/><rect x="50" y="56" width="15" height="11" rx="1"/></g>
+          <g fill="#c2ded6"><circle cx="117" cy="37" r="2"/><rect x="80" y="52" width="6" height="12" rx="1"/><rect x="155" y="20" width="7" height="13" rx="1"/><rect x="153" y="41" width="7" height="10" rx="1"/><rect x="197" y="72" width="12" height="5"/><rect x="216" y="72" width="12" height="5"/></g>
+          <text x="123" y="52" text-anchor="middle" fill="#cfeae5" font-size="9" font-weight="700">2350</text>
+          <text x="213" y="49" fill="#aae3d4" font-size="12" font-weight="700">P2</text>
+        </g>
+        <path d="M94 76V30h33" stroke="#fdd794" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+        <text x="135" y="34" fill="#fdd794" font-size="13" font-weight="700" letter-spacing="1.2">BOOTSEL</text>
+      </svg>
+    </div>
+    <section aria-labelledby="createTitle" id="step1">
+      <span class="num">1</span>
+      <div><h2 id="createTitle" data-en="Test passkey">Test-Passkey</h2>
+      <p id="recordInfo">Prüfdaten werden geladen …</p></div>
+      <button id="create" class="action" disabled data-en="Create passkey">Passkey erstellen</button>
+      <button id="forget" class="action secondary" type="button" hidden disabled data-en="Forget on this PC">Auf diesem PC vergessen</button>
+    </section>
+    <section aria-labelledby="verifyTitle" id="step2">
+      <span class="num">2</span>
+      <div><h2 id="verifyTitle" data-en="Check sign-in">Anmeldung prüfen</h2>
+      <p data-en="Use the same Pico and browser profile. You can unplug the key and sign in again later.">Verwende denselben Pico und dasselbe Browserprofil. Du kannst den Schlüssel abziehen und dich später wieder anmelden.</p></div>
+      <button id="signin" class="action" disabled data-en="Test sign-in">Anmeldung testen</button>
+    </section>
+    <div class="feedback" role="status" aria-live="polite" aria-atomic="true">
+      <span class="indicator"></span><span id="status">WebAuthn wird geprüft …</span>
+      <button type="button" id="cancel" hidden data-en="Cancel">Abbrechen</button>
+    </div>
+    <details>
+      <summary data-en="What happens to my PIN and passkey?">Was passiert mit meiner PIN und dem Passkey?</summary>
+      <p data-en="Enter your existing security key PIN only in Windows. The private key stays on your Pico. This browser saves only the test credential ID and public key for this address. “Forget on this PC” removes these two fields from the current browser profile. It leaves the PIN and passkey on your Pico. The test passkey takes one slot. Registering again can replace it.">Gib die vorhandene Schlüssel-PIN nur in Windows ein. Der private Schlüssel bleibt auf dem Pico. Für diese Adresse speichert der Browser nur die Testkennung und den öffentlichen Schlüssel. „Auf diesem PC vergessen“ entfernt beides aus diesem Browserprofil. PIN und Passkey bleiben auf dem Pico. Der Test-Passkey belegt einen Speicherplatz. Eine erneute Registrierung kann ihn ersetzen.</p>
+    </details>
+  </main>
+  <footer><span data-en="Local to this PC">Lokal auf diesem PC</span><span>WebAuthn · ES256</span></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+:root { font-family: "Segoe UI", system-ui, sans-serif; color: #142f39; background: #f1f6f5; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; width: min(940px, 94%); padding: 28px 8px; }
+header, footer, .brand, .tools, .hero, .feedback { display: flex; align-items: center; }
+header, footer, .hero { justify-content: space-between; }
+header { margin: 0 0 23px; }
+.brand { gap: 11px; font-size: 23px; font-weight: 700; letter-spacing: -.7px; }
+.brand svg { width: 36px; }
+.tools { gap: 18px; font-size: 14px; }
+#host { color: #46655f; font-family: Consolas, monospace; }
+button { font: inherit; font-weight: 600; cursor: pointer; color: #075d50; border: 0; background: none; padding: 7px 10px; border-radius: 7px; }
+button:focus-visible, summary:focus-visible { outline: 3px solid #2286ce; outline-offset: 4px; }
+#lang { background: white; border: 1px solid #cfddda; }
+#lang:hover, #cancel:hover { background: #d7eee8; }
+main { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 38px #0539300e, 0 1px 3px #153d3714; }
+.hero { background: linear-gradient(110deg,#102f3a,#104744); color:white; padding: 37px 43px 39px; gap: 25px; }
+.hero p { max-width: 478px; margin: 0; color: #d5e9e9; font-size: 16px; }
+.kicker { font: 700 12px "Segoe UI", system-ui, sans-serif; letter-spacing: 1.65px; color: #96e5c6; }
+h1 { margin: 9px 0 12px; font-size: clamp(32px, 5vw, 44px); font-weight: 650; letter-spacing: -1.5px; line-height: 1.15; }
+.board { width: 37%; flex: none; filter: drop-shadow(0 11px 9px #03202266); }
+section { margin: 0 42px; display: grid; grid-template-columns: 39px auto 190px; gap: 18px; align-items: center; padding: 29px 0; }
+section + section { border-top: 1px solid #dfe9e8; }
+h2 { font-size: 20px; font-weight: 650; line-height: 1.3; letter-spacing: -.4px; margin: 0; }
+p { line-height: 1.55; color: #48606a; font-size: 15px; margin: 6px 0 0; }
+.num { margin-top: 1px; border-radius: 50%; width: 37px; height: 37px; display: grid; place-items: center; align-self: start; font-size: 17px; font-weight: 700; background: #dcf4eb; color: #02624f; }
+#step2:not(.active) .num { color: #61757b; background: #eef2f3; }
+.done .num { color: white; background: #006955; }
+.action { background: #006955; color: white; padding: 13px 10px; min-height: 48px; font-size: 15px; }
+.action:enabled:hover { background: #00503e; }
+.action.secondary { color: #295e58; background: white; border: 1px solid #b5ceca; font-size: 14px; padding-inline: 5px; }
+.action.secondary:enabled:hover { color: #973b19; background: #fff3ef; border-color: #dbb2a1; }
+.action:disabled { background:#e9eeee; color:#65797d; cursor:default; }
+.done .action:disabled { background:#e3f6ef; color:#146151; }
+.feedback { background: #eef5f7; border-radius: 10px; padding: 15px 20px; margin: 0 42px; font-size: 15px; line-height: 1.45; color:#2e525e; gap: 12px; }
+.indicator { width: 9px; height: 9px; background: currentColor; border-radius: 50%; flex: none; }
+.feedback[data-kind="success"] { background: #e2f6ec; color: #006044; }
+.feedback[data-kind="error"] { background: #fff0e8; color: #8e3d16; }
+.feedback[data-kind="busy"], .feedback[data-kind="notice"] { background: #fff6db; color: #77540a; }
+#cancel { margin-left:auto; }
+details { margin: 20px 42px 0; padding-bottom: 25px; }
+summary { color: #285d56; font-weight: 600; font-size: 14px; cursor: pointer; }
+details p { margin-top: 11px; }
+footer { margin: 18px 4px; font-size: 13px; color: #546d70; }
+@media(max-width: 760px) {
+  body { padding: 20px 4px; }
+  .hero { padding: 26px; gap: 12px; }
+  .board { width: 33%; }
+  section { margin: 0 25px; grid-template-columns: 36px auto; padding: 23px 0; gap: 14px; }
+  .action { grid-column: 2; justify-self: start; min-width: 185px; }
+  .feedback, details { margin-left: 25px; margin-right: 25px; }
+  .feedback { flex-wrap: wrap; }
+  #status { flex: 1; min-width: 140px; }
+}
+@media(max-width:530px) {
+  .board,#host { display: none; }
+  .hero { padding:24px; }
+  .hero p { font-size: 15px; }
+  .action { grid-column: 1 / -1; width: 100%; }
+  .feedback, details, section { margin-inline: 20px; }
+  .kicker { font-size: 11px; }
+}

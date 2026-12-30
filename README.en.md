@@ -2,7 +2,7 @@
 
 [Deutsch](README.md) · **English**
 
-**PicoKeys 2.0.0-dev** · [Download Windows + Pico 2](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev/PicoKeys-v2.0.0-dev-Windows-Pico2.zip) · [Test report](PRUEFUNG.en.md) · [Firmware](firmware/v2/) · [Print files](3D/README.en.md) · [Licenses](THIRD_PARTY.en.md)
+**PicoKeys 2.0.0-dev.1** · [Download Windows + Pico 2](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev.1/PicoKeys-v2.0.0-dev.1-Windows-Pico2.zip) · [Test report](PRUEFUNG.en.md) · [Firmware](firmware/v2/) · [Print files](3D/README.en.md) · [Licenses](THIRD_PARTY.en.md)
 
 Turn a Pico 2 into a USB security key. It generates private keys on the board and stores up to **32 discoverable passkeys** in encrypted flash. Enter your PIN in the system dialog and confirm the sign-in with **BOOTSEL**. When no request is pending, the same button opens the Windows companion app if it is running in the background.
 
@@ -11,16 +11,18 @@ Turn a Pico 2 into a USB security key. It generates private keys on the board an
 
 ![KEYS enclosure with USB cutout and BOOTSEL opening](3D/KEYS.png)
 
+**New in 2.0.0-dev.1** · The LED stays on during an active USB connection and blinks when you need to confirm a request. The [local browser test](webtest/README.md#english) needs Python 3.11+ and a current browser. It saves the public verification data for future sign-ins in the same browser profile. Select **Forget on this PC** to remove that record.
+
 ## Downloads
 
 | File | Contents |
 |---|---|
-| [Windows and Pico 2](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev/PicoKeys-v2.0.0-dev-Windows-Pico2.zip) | Firmware, companion, local WebAuthn test and documentation |
-| [Source package](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev/PicoKeys-v2.0.0-dev-Source.zip) | Source code, build scripts, host tests and pinned upstream sources |
-| [3D printing](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev/PicoKeys-v2.0.0-dev-3D.zip) | Enclosure and BOOTSEL plunger with STL, 3MF and assembly instructions |
-| [SHA-256 checksums](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev/SHA256SUMS.txt) | SHA-256 for the downloads and individual programs |
+| [Windows and Pico 2](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev.1/PicoKeys-v2.0.0-dev.1-Windows-Pico2.zip) | Firmware, companion, local WebAuthn test and documentation |
+| [Source package](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev.1/PicoKeys-v2.0.0-dev.1-Source.zip) | Source code, build scripts, host tests and pinned upstream sources |
+| [3D printing](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev.1/PicoKeys-v2.0.0-dev.1-3D.zip) | Enclosure and BOOTSEL plunger with STL, 3MF and assembly instructions |
+| [SHA-256 checksums](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev.1/SHA256SUMS.txt) | SHA-256 for the downloads and individual programs |
 
-The board passed a local WebAuthn registration and sign-in after being unplugged. Read the [hardware test report](PRUEFUNG.en.md) for the exact scope. This is a development build. The Windows interface is in German.
+Registration and sign-in were tested in a browser with a Pico 2. See the [test report](PRUEFUNG.en.md) for hardware and software coverage. This is a development build. The Windows app is in German. The browser test is available in English and German.
 
 ## Firmware components
 
@@ -39,7 +41,7 @@ On Windows x64, install Git, Python 3.11 or later, CMake, Ninja, GNU Arm for `ar
 
 The source package includes three ZIP files under `firmware/sources/`. The builder verifies them against [sources.sha256](firmware/sources.sha256) before extraction.
 
-For a full build with tests, run these commands from the project directory in PowerShell. The Python packages are used only for testing on the PC.
+For a full build with tests, install Node.js 24 for the browser checks. Run these commands from the project directory in PowerShell. The Python packages are used only for testing on the PC.
 
 ```powershell
 python -m venv .tools\venv
@@ -52,25 +54,25 @@ python -m pip install fido2==2.1.1 ziglang==0.14.1
 |---|---|
 | `python firmware/build.py --host` | Host tests with a simulated USB device and test keys |
 | `.\build.ps1 -DesktopOnly -Test` | Windows companion and local WebAuthn application with self-tests |
-| `.\build.ps1` | Firmware and Windows applications without host tests |
+| `.\build.ps1` | Firmware, Windows app and browser test without host tests |
 
-Build output goes to **`out/v2-dev/`**. None of the build commands programs an attached Pico. The Windows executables are unsigned.
+Build output goes to **`out/v2-dev.1/`**. None of the build commands programs an attached Pico. The Windows app is unsigned.
 
 ## Testing on a separate blank Pico 2
 
 1. Check that the test board is blank. Disconnect other security keys. Hold **BOOTSEL** while plugging in the board and release it when the **RP2350** drive appears.
-2. Extract the entire Windows package. Copy only `PicoKeys-2-dev.uf2` to the test board. If you built it yourself, the file is in `out/v2-dev/`. After the reboot, Windows should detect a FIDO device and a separate HID interface for the button. [Raspberry Pi BOOTSEL guide](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
+2. Extract the entire Windows package. Copy only `PicoKeys-2-dev.uf2` to the test board. If you built it yourself, the file is in `out/v2-dev.1/`. After the reboot, Windows should detect a FIDO device and a separate HID interface for the button. [Raspberry Pi BOOTSEL guide](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
 3. For normal use, plug in the Pico with the button released. FIDO2 operations work independently of the companion app.
 
 ## Setting a PIN and signing in
 
-The Windows app and the local test tool have a German interface. The steps below include the German button labels.
+The Windows app uses German labels. The browser test has an **English** button at the top.
 
 <img src="docs/PicoKeys-Windows.png" alt="PicoKeys on Windows with controls for PIN management, account settings and the local sign-in test" width="460">
 
-1. Launch **PicoKeys.exe**. Keep **Test.exe** in the same folder. To start the app in the background when Windows starts, select **Mit Windows im Hintergrund starten**. Clicking **X** closes the window. **Beenden** (Quit) also stops the app from listening for button presses.
+1. Extract the Windows package into a new folder. Launch **PicoKeys.exe**. Keep the **webtest** subfolder next to it. To start the app in the background when Windows starts, select **Mit Windows im Hintergrund starten**. Clicking **X** closes the window. **Beenden** (Quit) also stops the app from listening for button presses.
 2. Click **Anmeldeoptionen öffnen** (Open sign-in options). In Windows, go to **Accounts → Sign-in options → Security key → Manage** and set a separate PIN for the key. Use at least eight characters, preferably 16 or more random letters and digits. Enter the PIN only in the Windows Security dialog. See [Microsoft’s setup guide](https://support.microsoft.com/en-us/accounts-billing/work-school/set-up-a-security-key-as-your-verification-method).
-3. To test offline, select **Passkey lokal testen** (Test locally) → **Test-Passkey erstellen** (Create test passkey) and choose the USB security key. Leave the test window open, unplug the Pico, plug it back in and click **Anmeldung prüfen** (Verify sign-in). Select **Pico-Test**. The test passkey for `localhost` stays on the Pico. Repeating the test may replace it.
+3. On your first [offline test](webtest/README.md#english), select **Passkey lokal testen** (Test locally) → **English** → **Create passkey** and choose the USB security key. Use your existing security key PIN. After confirmation, select **Test sign-in**. You can sign in again later in the same browser profile. **Forget on this PC** removes only the ID and public key from the browser. The **Pico-Webtest** passkey for `localhost` stays on the Pico. Registering again may replace it.
 4. Confirm only requests you initiated. Wait for Windows to finish before unplugging the board. Use test accounts only during development.
 
 ## What does the button do?

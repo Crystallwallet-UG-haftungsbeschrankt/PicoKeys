@@ -20,15 +20,20 @@ try {
         & python -X utf8 firmware/build.py
         if ($LASTEXITCODE) { throw 'Firmware-Build fehlgeschlagen.' }
     }
-    foreach ($project in @('app', 'test')) {
-        $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "$project\build.ps1")
-        if ($Test) { $arguments += '-Test' }
-        & powershell.exe @arguments
-        if ($LASTEXITCODE) { throw "Build fehlgeschlagen ($project)." }
+    & .\app\build.ps1 -Test:$Test
+    if ($Test) {
+        & python -B -m unittest discover -s webtest/tests -p "test_*.py"
+        if ($LASTEXITCODE) { throw 'Web test server tests failed.' }
+        & node --test webtest/tests/verify_test.mjs webtest/tests/app_test.mjs
+        if ($LASTEXITCODE) { throw 'Browser test checks failed.' }
     }
-    $target = Join-Path $PSScriptRoot 'out\v2-dev'
-    New-Item -ItemType Directory -Force -Path $target | Out-Null
-    foreach ($file in @('app\PicoKeys.exe', 'test\Test.exe', 'README.md', 'README.en.md', 'LICENSE',
+    $target = Join-Path $PSScriptRoot 'out\v2-dev.1'
+    $web = Join-Path $target 'webtest'
+    New-Item -ItemType Directory -Force -Path $web | Out-Null
+    foreach ($file in @('Start.cmd', 'server.py', 'index.html', 'app.js', 'verify.js', 'style.css', 'README.md')) {
+        Copy-Item -LiteralPath (Join-Path 'webtest' $file) -Destination $web
+    }
+    foreach ($file in @('app\PicoKeys.exe', 'README.md', 'README.en.md', 'LICENSE',
                          'THIRD_PARTY.md', 'THIRD_PARTY.en.md', 'PRUEFUNG.md', 'PRUEFUNG.en.md')) {
         Copy-Item -LiteralPath $file -Destination $target
     }

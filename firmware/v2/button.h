@@ -4,6 +4,21 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+// Idle is steady on. Begin every indication with a full dark interval so
+// a new confirmation prompt is immediately visible, even during a wink.
+typedef struct {
+    uint32_t since, interval;
+} pk_led;
+
+static inline bool pk_led_level(pk_led *led, uint32_t now, bool waiting, bool wink) {
+    uint32_t interval = waiting ? 180u : wink ? 65u : 0u;
+    if (led->interval != interval) {
+        led->interval = interval;
+        led->since = now;
+    }
+    return !interval || ((now - led->since) / interval) % 2u != 0;
+}
+
 // Each operation starts disarmed. A key held before the prompt, a bouncing
 // contact, or the release of a cancelled press must never authorize a request.
 typedef struct {

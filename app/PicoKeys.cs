@@ -100,22 +100,27 @@ namespace PicoKeys
             Link("Google", "https://myaccount.google.com/signinoptions/passkeys");
             Link("Microsoft", "https://account.live.com/proofs/manage");
             Link("GitHub", "https://github.com/settings/security");
-            string test = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Test.exe");
-            if (File.Exists(test))
-            {
-                ((FrameworkElement)window.FindName("TestPanel")).Visibility = Visibility.Visible;
-                Button("LocalTest").Click += delegate {
-                    Launch(new ProcessStartInfo(test) {
-                        UseShellExecute = false, WorkingDirectory = AppDomain.CurrentDomain.BaseDirectory
-                    });
-                };
-            }
+            Button("LocalTest").Click += delegate { OpenWebTest(); };
             input = new PicoInput(Show, Refresh);
             listening = input.Start(new WindowInteropHelper(window).EnsureHandle());
             Refresh();
         }
 
         Button Button(string name) { return (Button)window.FindName(name); }
+
+        void OpenWebTest()
+        {
+            string directory = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "webtest");
+            string starter = System.IO.Path.Combine(directory, "Start.cmd");
+            if (!File.Exists(starter))
+            {
+                MessageBox.Show(window,
+                    "Der lokale Browser-Test fehlt. Entpacke den Ordner „webtest“ neben PicoKeys.exe.",
+                    "PicoKeys", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            Launch(new ProcessStartInfo(starter) { UseShellExecute = true, WorkingDirectory = directory });
+        }
 
         void Link(string name, string uri)
         {

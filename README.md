@@ -2,7 +2,7 @@
 
 **Deutsch** · [English](README.en.md)
 
-**PicoKeys 2.0.0-dev** · [Windows und Pico 2 herunterladen](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev/PicoKeys-v2.0.0-dev-Windows-Pico2.zip) · [Prüfbericht](PRUEFUNG.md) · [Firmware](firmware/v2/) · [Druckdateien](3D/) · [Lizenzen](THIRD_PARTY.md)
+**PicoKeys 2.0.0-dev.1** · [Windows und Pico 2 herunterladen](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev.1/PicoKeys-v2.0.0-dev.1-Windows-Pico2.zip) · [Prüfbericht](PRUEFUNG.md) · [Firmware](firmware/v2/) · [Druckdateien](3D/) · [Lizenzen](THIRD_PARTY.md)
 
 Der Pico 2 dient als USB-Sicherheitsschlüssel. Er erzeugt die privaten Schlüssel auf dem Board und speichert bis zu **32 auffindbare Passkeys** verschlüsselt im Flash. Du gibst die PIN im Systemdialog ein und bestätigst die Anmeldung mit **BOOTSEL**. Im Leerlauf öffnet dieselbe Taste die Windows-App, sofern sie im Hintergrund läuft.
 
@@ -11,16 +11,18 @@ Der Pico 2 dient als USB-Sicherheitsschlüssel. Er erzeugt die privaten Schlüss
 
 ![KEYS-Gehäuse mit USB-Aussparung und BOOTSEL-Öffnung](3D/KEYS.png)
 
+**Neu in 2.0.0-dev.1** · Bei aktiver USB-Verbindung leuchtet die LED dauerhaft. Sie blinkt, wenn du eine Anfrage bestätigen sollst. Der [lokale Browser-Test](webtest/README.md) benötigt Python ab 3.11 und einen aktuellen Browser. Er speichert die öffentlichen Prüfdaten für die nächste Anmeldung im selben Browserprofil. Über **Auf diesem PC vergessen** kannst du sie entfernen.
+
 ## Downloads
 
 | Datei | Inhalt |
 |---|---|
-| [Windows und Pico 2](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev/PicoKeys-v2.0.0-dev-Windows-Pico2.zip) | Firmware, Begleit-App, lokaler WebAuthn-Test und Anleitung |
-| [Quellpaket](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev/PicoKeys-v2.0.0-dev-Source.zip) | Quellcode, Build-Skripte, PC-Tests und festgelegte Drittquellen |
-| [3D-Druck](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev/PicoKeys-v2.0.0-dev-3D.zip) | Gehäuse und BOOTSEL-Knopf mit STL, 3MF und Montageanleitung |
-| [SHA-256-Prüfsummen](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev/SHA256SUMS.txt) | SHA-256 der Downloads und einzelnen Programme |
+| [Windows und Pico 2](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev.1/PicoKeys-v2.0.0-dev.1-Windows-Pico2.zip) | Firmware, Begleit-App, lokaler WebAuthn-Test und Anleitung |
+| [Quellpaket](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev.1/PicoKeys-v2.0.0-dev.1-Source.zip) | Quellcode, Build-Skripte, PC-Tests und festgelegte Drittquellen |
+| [3D-Druck](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev.1/PicoKeys-v2.0.0-dev.1-3D.zip) | Gehäuse und BOOTSEL-Knopf mit STL, 3MF und Montageanleitung |
+| [SHA-256-Prüfsummen](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/releases/download/v2.0.0-dev.1/SHA256SUMS.txt) | SHA-256 der Downloads und einzelnen Programme |
 
-Die Registrierung auf einem echten Pico 2 und die Anmeldung nach Abziehen und Wiedereinstecken waren erfolgreich. Der [Prüfbericht](PRUEFUNG.md) beschreibt den lokalen WebAuthn-Test. Diese Version ist ein Entwicklungsstand. Die Windows-Oberfläche ist deutsch.
+Registrierung und Anmeldung wurden mit einem Pico 2 im Browser getestet. Der [Prüfbericht](PRUEFUNG.md) beschreibt die Hardware- und Softwaretests. Diese Version ist ein Entwicklungsstand. Die Windows-App ist deutsch, der Browser-Test ist auf Deutsch und Englisch verfügbar.
 
 ## Aufbau der Firmware
 
@@ -39,7 +41,7 @@ Für Windows x64 brauchst du Git, Python ab 3.11, CMake, Ninja, GNU Arm für `ar
 
 Im Quellpaket liegen drei ZIP-Dateien unter `firmware/sources/`. Das Build-Skript prüft sie vor dem Entpacken anhand von [sources.sha256](firmware/sources.sha256).
 
-Für den kompletten Build mit Tests führst du im Projektordner in PowerShell Folgendes aus. Die Python-Pakete dienen nur den Tests auf dem PC.
+Für den kompletten Build mit Tests brauchst du zusätzlich Node.js 24 für die Browser-Tests. Führe diese Befehle im Projektordner in PowerShell aus. Die Python-Pakete dienen nur den Tests auf dem PC.
 
 ```powershell
 python -m venv .tools\venv
@@ -52,23 +54,23 @@ python -m pip install fido2==2.1.1 ziglang==0.14.1
 |---|---|
 | `python firmware/build.py --host` | Tests am PC mit simuliertem USB-Gerät und Testschlüsseln |
 | `.\build.ps1 -DesktopOnly -Test` | Windows-App und lokaler WebAuthn-Test samt Selbsttests |
-| `.\build.ps1` | Firmware und Windows-Programme ohne PC-Tests |
+| `.\build.ps1` | Firmware, Windows-App und Browser-Test ohne PC-Tests |
 
-Die Ergebnisse liegen in **`out/v2-dev/`**. Kein Build-Befehl beschreibt den angeschlossenen Pico. Die Programme sind nicht digital signiert.
+Die Ergebnisse liegen in **`out/v2-dev.1/`**. Kein Build-Befehl beschreibt den angeschlossenen Pico. Die Windows-App ist nicht digital signiert.
 
 ## Test auf einem separaten, leeren Pico 2
 
 1. Prüfe, dass das Testboard leer ist. Trenne andere Sicherheitsschlüssel. Halte beim Einstecken **BOOTSEL** gedrückt und lasse die Taste los, wenn das Laufwerk **RP2350** erscheint.
-2. Entpacke das Windows-Paket vollständig. Kopiere ausschließlich `PicoKeys-2-dev.uf2` auf das Testboard. Bei einem eigenen Build liegt diese Datei unter `out/v2-dev/`. Nach dem Neustart sollte Windows ein FIDO-Gerät und eine eigene HID-Schnittstelle für den Taster erkennen. [Hinweise von Raspberry Pi](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
+2. Entpacke das Windows-Paket vollständig. Kopiere ausschließlich `PicoKeys-2-dev.uf2` auf das Testboard. Bei einem eigenen Build liegt diese Datei unter `out/v2-dev.1/`. Nach dem Neustart sollte Windows ein FIDO-Gerät und eine eigene HID-Schnittstelle für den Taster erkennen. [Hinweise von Raspberry Pi](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
 3. Stecke den Pico für den Normalbetrieb ohne gedrückte Taste ein. Die App wird für FIDO2-Anfragen nicht benötigt.
 
 ## PIN einrichten und anmelden
 
 <img src="docs/PicoKeys-Windows.png" alt="PicoKeys unter Windows mit den Schaltflächen für die PIN-Verwaltung, Kontoeinstellungen und den lokalen Test" width="460">
 
-1. Starte **PicoKeys.exe** und lasse **Test.exe** im gleichen Ordner. Aktiviere auf Wunsch **Mit Windows im Hintergrund starten**. Das **X** schließt das Fenster. **Beenden** beendet auch die Überwachung der Taste.
+1. Entpacke das Windows-Paket in einen neuen Ordner. Starte **PicoKeys.exe** und lasse den Unterordner **webtest** daneben. Aktiviere auf Wunsch **Mit Windows im Hintergrund starten**. Das **X** schließt das Fenster. **Beenden** beendet auch die Überwachung der Taste.
 2. Klicke auf **Anmeldeoptionen öffnen**. Wähle **Konten → Anmeldeoptionen → Sicherheitsschlüssel → Verwalten** und füge eine separate Schlüssel-PIN hinzu. Verwende mindestens acht Zeichen, möglichst 16 oder mehr zufällige Buchstaben und Ziffern. Gib die PIN ausschließlich im Windows-Sicherheitsdialog ein. [Anleitung von Microsoft](https://support.microsoft.com/de-de/accounts-billing/work-school/set-up-a-security-key-as-your-verification-method)
-3. Für einen Test ohne Internet wähle **Passkey lokal testen → Test-Passkey erstellen** und den USB-Sicherheitsschlüssel. Lasse das Testfenster offen, ziehe den Pico ab, stecke ihn wieder ein und klicke auf **Anmeldung prüfen**. Wähle **Pico-Test**. Der Testeintrag für `localhost` bleibt auf dem Pico. Eine Wiederholung kann ihn ersetzen.
+3. Beim ersten [lokalen Test](webtest/README.md) wähle **Passkey lokal testen → Passkey erstellen** und den USB-Sicherheitsschlüssel. Verwende die vorhandene Schlüssel-PIN. Klicke nach der Bestätigung auf **Anmeldung testen**. Das funktioniert auch beim nächsten Start im selben Browserprofil. **Auf diesem PC vergessen** entfernt nur die öffentliche Kennung und den öffentlichen Schlüssel im Browser. Der Eintrag **Pico-Webtest** für `localhost` bleibt auf dem Pico. Eine erneute Registrierung kann ihn ersetzen.
 4. Bestätige nur selbst gestartete Aktionen. Warte vor dem Abziehen, bis Windows die Aktion abgeschlossen hat. Verwende für die Entwicklung ausschließlich Testkonten.
 
 ## Was macht die Taste?

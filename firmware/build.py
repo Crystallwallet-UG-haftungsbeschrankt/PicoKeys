@@ -14,7 +14,7 @@ import urllib.request
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "v2"
 ROOT = HERE.parent
-OUT = ROOT / "out" / "v2-dev"
+OUT = ROOT / "out" / "v2-dev.1"
 CACHE = ROOT / ".deps"
 SDK_TOOLS = "https://github.com/raspberrypi/pico-sdk-tools/releases/download/v2.3.1-0/"
 PICO = ("pico-sdk", "raspberrypi/pico-sdk", "079c6f39023649b154152db30f1d781e884879bc", "2.3.1")

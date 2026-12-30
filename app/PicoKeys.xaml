@@ -137,10 +137,10 @@
         <StackPanel Grid.Row="2" Grid.Column="2">
           <TextBlock Style="{StaticResource Heading}" Text="Mit dem Pico anmelden"/>
           <TextBlock Style="{StaticResource Body}">Wähle beim Anmelden den Passkey. Gib auf Anfrage die Schlüssel-PIN ein und drücke <Run FontWeight="SemiBold">BOOTSEL</Run>, wenn Windows dich dazu auffordert.</TextBlock>
-          <WrapPanel Name="TestPanel" Visibility="Collapsed" Margin="0,6,0,0">
+          <WrapPanel Name="TestPanel" Margin="0,6,0,0">
             <Button Name="LocalTest" Content="Passkey lokal testen" Margin="0,5,12,0"/>
             <TextBlock FontSize="13" Foreground="#526B79" Margin="0,5,0,0" VerticalAlignment="Center"
-                       Text="Erstellt einen Test-Passkey auf dem Pico."/>
+                       Text="Öffnet den lokalen Test im Browser."/>
           </WrapPanel>
         </StackPanel>
       </Grid>

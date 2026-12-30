@@ -46,7 +46,8 @@ namespace PicoKeys
             var status = (TextBlock)window.FindName("Status");
             Assert(status.Text == "Kein PicoKey erkannt" || status.Text == "Über USB verbunden", "Raw Input registration");
             Console.WriteLine(status.Text);
-            ((FrameworkElement)window.FindName("TestPanel")).Visibility = Visibility.Visible;
+            Assert(((FrameworkElement)window.FindName("TestPanel")).Visibility == Visibility.Visible, "Web test panel");
+            Assert(((Button)window.FindName("LocalTest")).IsEnabled, "Web test button");
             var content = (FrameworkElement)window.Content;
             content.Measure(new Size(608, double.PositiveInfinity));
             content.Arrange(new Rect(content.DesiredSize));

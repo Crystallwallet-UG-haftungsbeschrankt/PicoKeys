@@ -33,4 +33,4 @@ The [host tests](firmware/v2/tests/run.py) use [Zig 0.14.1](https://github.com/z
 
 ## Windows applications
 
-[PicoKeys](app/) and [Test](test/) use the .NET Framework and WPF installed on Windows. The companion app uses Windows Raw Input and the test application uses the Windows WebAuthn API. Both build scripts work without additional NuGet packages.
+[PicoKeys](app/) uses the .NET Framework, WPF and Windows Raw Input installed on Windows. The [local browser test](webtest/) uses the Python standard library and the browser's WebAuthn and Web Crypto APIs. The automated JavaScript tests use Node.js. The runtimes are installed separately. No additional NuGet, Python or npm packages are needed for the browser test. The [previous native test](https://github.com/Crystallwallet-UG-haftungsbeschrankt/PicoKeys/tree/v2.0.0-dev/test) shipped with 2.0.0-dev and is excluded from the current build.

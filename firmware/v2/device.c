@@ -17,6 +17,7 @@
 enum { SAMPLE_MS = 2, PRESENCE_MS = 30000 };
 static bool started, clear_session, mounted;
 static pk_button idle_button;
+static pk_led led;
 static uint32_t idle_sample;
 
 uint32_t pk_now(void) {
@@ -43,27 +44,32 @@ static bool __no_inline_not_in_flash_func(sample_bootsel)(void) {
     return down;
 }
 
-static void invalidate_usb_session(void) {
+static void invalidate_usb_session(bool online) {
     pk_hid_reset();
     idle_button = (pk_button){0};
     clear_session = true;
-    gpio_put(PICO_DEFAULT_LED_PIN, false);
+    led = (pk_led){0};
+    gpio_put(PICO_DEFAULT_LED_PIN, online);
 }
 
 void tud_mount_cb(void) {
     // A USB bus reset can reconfigure the device without tud_umount_cb.
-    invalidate_usb_session();
+    invalidate_usb_session(true);
     mounted = true;
 }
 
 void tud_umount_cb(void) {
     mounted = false;
-    invalidate_usb_session();
+    invalidate_usb_session(false);
 }
 
 void tud_suspend_cb(bool remote_wakeup_en) {
     (void)remote_wakeup_en;
-    invalidate_usb_session();
+    invalidate_usb_session(false);
+}
+
+void tud_resume_cb(void) {
+    gpio_put(PICO_DEFAULT_LED_PIN, mounted);
 }
 
 void tud_hid_set_report_cb(uint8_t instance, uint8_t id, hid_report_type_t type,
@@ -85,7 +91,7 @@ static bool service(bool waiting) {
     tud_task_ext(0, false);
     if (mounted && !tud_mounted()) {
         mounted = false;
-        invalidate_usb_session();
+        invalidate_usb_session(false);
     }
     if (!tud_ready() || clear_session) return false;
     uint32_t now = pk_now();
@@ -97,9 +103,7 @@ static bool service(bool waiting) {
             pk_wipe(frame, sizeof frame);
         }
     }
-    bool led = waiting ? (now / 180u) % 2 == 0 :
-               pk_hid_winking(now) ? (now / 65u) % 2 == 0 : !pk_hid_idle();
-    gpio_put(PICO_DEFAULT_LED_PIN, led);
+    gpio_put(PICO_DEFAULT_LED_PIN, pk_led_level(&led, now, waiting, pk_hid_winking(now)));
     return active;
 }
 
@@ -135,7 +139,7 @@ static void notify_companion(void) {
 int main(void) {
     gpio_init(PICO_DEFAULT_LED_PIN);
     gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);
-    gpio_put(PICO_DEFAULT_LED_PIN, false);
+    gpio_put(PICO_DEFAULT_LED_PIN, true);
     // An unreadable store remains locked; only CTAP's explicit reset may erase it.
     (void)vault_init();
     const tusb_rhport_init_t port = { .role = TUSB_ROLE_DEVICE, .speed = TUSB_SPEED_FULL };

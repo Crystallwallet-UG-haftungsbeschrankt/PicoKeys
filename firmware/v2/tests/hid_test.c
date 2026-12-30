@@ -129,6 +129,24 @@ static void echo(uint8_t cmd, size_t n) {
     CHECK(pk_hid_idle() && !pk_hid_peek(frame));
 }
 
+static void test_led(void) {
+    pk_led led = {0};
+    CHECK(pk_led_level(&led, 0, false, false));
+    CHECK(pk_led_level(&led, 4321, false, false));
+    CHECK(!pk_led_level(&led, 4321, false, true));
+    CHECK(!pk_led_level(&led, 4385, false, true));
+    CHECK(pk_led_level(&led, 4386, false, true));
+    CHECK(!pk_led_level(&led, 4451, false, true));
+    CHECK(!pk_led_level(&led, 4500, true, true));
+    CHECK(!pk_led_level(&led, 4679, true, false));
+    CHECK(pk_led_level(&led, 4680, true, false));
+    CHECK(!pk_led_level(&led, 4860, true, false));
+    CHECK(pk_led_level(&led, 4861, false, false));
+    CHECK(!pk_led_level(&led, UINT32_MAX-90u, true, false));
+    CHECK(!pk_led_level(&led, 88, true, false));
+    CHECK(pk_led_level(&led, 89, true, false));
+}
+
 static void test_switch(void) {
     pk_button k = {0};
     for (uint32_t t = 0; t < 1000; ++t) CHECK(!pk_button_sample(&k, true, t));
@@ -239,6 +257,7 @@ int main(void) {
     send(a, PING, 0, NULL);
     expect_error(a, 11);
     test_switch();
-    puts("PASS: HID framing, arbitration, keepalive, cancellation, resync, disconnect, button cycles");
+    test_led();
+    puts("PASS: HID framing, arbitration, keepalive, cancellation, resync, disconnect, button cycles, LED");
     return 0;
 }
